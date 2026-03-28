@@ -1,0 +1,587 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIO Hatara Lamperouge</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@1,500&display=swap");
+
+        :root {
+            --bg: #020202;
+            --surface: rgba(10, 10, 10, 0.16);
+            --surface-strong: rgba(12, 12, 12, 0.28);
+            --text: #f4f4f4;
+            --muted: #b8b8b8;
+            --accent: #f2f2f2;
+            --accent2: #6d6d6d;
+            --line: rgba(255, 255, 255, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Roboto Mono", monospace;
+            font-weight: 500;
+            font-style: italic;
+            color: var(--text);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-image {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: -2;
+            background: #000;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(0, 0, 0, 0.18) 0%,
+                    rgba(0, 0, 0, 0.52) 58%,
+                    rgba(0, 0, 0, 0.82) 100%
+                ),
+                linear-gradient(
+                    180deg,
+                    rgba(0, 0, 0, 0.42),
+                    rgba(0, 0, 0, 0.72)
+                );
+            pointer-events: none;
+        }
+
+        .card {
+            width: min(570px, 100%);
+            padding: 1.8rem;
+            text-align: center;
+            background: linear-gradient(
+                165deg,
+                rgba(255, 255, 255, 0.05),
+                rgba(255, 255, 255, 0.02)
+            );
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 25px 52px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            margin-bottom: 0.9rem;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+        }
+
+        h1 {
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            color: #ffffff;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.65;
+            color: var(--muted);
+        }
+
+        .line {
+            width: 80px;
+            height: 2px;
+            margin: 0.7rem 0 1.2rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 999px;
+        }
+
+        .link-list {
+            display: grid;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .link-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+            color: #eaf3ff;
+            text-decoration: none;
+            background: rgba(33, 42, 74, 0.75);
+            border: 1px solid rgba(79, 195, 247, 0.2);
+            border-radius: 12px;
+            transition: transform 0.22s ease, background 0.22s ease;
+        }
+
+        .link-list a:hover {
+            background: rgba(79, 195, 247, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .link-list a span:first-child {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .link-list a .icon {
+            font-size: 1.12rem;
+        }
+
+        .avatar-holder {
+            display: grid;
+            place-items: center;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.12),
+                rgba(25, 25, 25, 0.28)
+            );
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50%;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .avatar-holder video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .top-quote {
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e2e2e2;
+        }
+
+        .gif-holder {
+            margin: 0.8rem auto 0.7rem;
+            text-align: center;
+        }
+
+        .gif-holder .gif-caption {
+            margin-bottom: 0.5rem;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.82);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .gif-holder img {
+            width: min(480px, 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+        }
+
+        .bottom-links {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.7rem;
+            margin-top: 1.4rem;
+        }
+
+        .panel {
+            margin-bottom: 0.8rem;
+            padding: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+        }
+
+        .vertical-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bottom-link {
+            padding: 0.7rem 0.6rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.72);
+            text-align: center;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition:
+                background 0.45s ease,
+                transform 0.35s ease,
+                color 0.85s ease,
+                border-color 0.45s ease,
+                box-shadow 0.45s ease;
+        }
+
+        .bottom-link img {
+            opacity: 0.92;
+            transition:
+                filter 0.85s ease,
+                opacity 0.85s ease,
+                transform 0.35s ease;
+            filter:
+                drop-shadow(0 0 8px rgba(255, 255, 255, 0.34))
+                drop-shadow(0 0 18px rgba(255, 255, 255, 0.2));
+        }
+
+        .bottom-link:hover {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+                0 10px 28px rgba(0, 0, 0, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .bottom-link:hover img {
+            opacity: 1;
+            transform: scale(1.06);
+            filter:
+                drop-shadow(0 0 12px rgba(255, 255, 255, 0.62))
+                drop-shadow(0 0 26px rgba(255, 255, 255, 0.34));
+        }
+
+        .bottom-link.discord:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(88, 101, 242, 0.4),
+                rgba(126, 138, 255, 0.2)
+            );
+            border-color: rgba(124, 137, 255, 0.48);
+        }
+
+        .bottom-link.discord:hover img {
+            filter:
+                drop-shadow(0 0 12px rgba(88, 101, 242, 0.7))
+                drop-shadow(0 0 24px rgba(255, 255, 255, 0.26));
+        }
+
+        .bottom-link.telegram:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(46, 166, 230, 0.42),
+                rgba(132, 214, 255, 0.18)
+            );
+            border-color: rgba(90, 195, 255, 0.44);
+        }
+
+        .bottom-link.telegram:hover img {
+            filter:
+                drop-shadow(0 0 12px rgba(46, 166, 230, 0.74))
+                drop-shadow(0 0 24px rgba(255, 255, 255, 0.24));
+        }
+
+        .bottom-link.spotify:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(29, 185, 84, 0.45),
+                rgba(255, 255, 255, 0.16)
+            );
+            border-color: rgba(70, 215, 121, 0.46);
+        }
+
+        .bottom-link.spotify:hover img {
+            filter:
+                drop-shadow(0 0 12px rgba(29, 185, 84, 0.78))
+                drop-shadow(0 0 24px rgba(255, 255, 255, 0.34));
+        }
+
+        .bottom-link.steam:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(23, 26, 33, 0.55),
+                rgba(102, 192, 244, 0.22)
+            );
+            border-color: rgba(102, 192, 244, 0.42);
+        }
+
+        .bottom-link.steam:hover img {
+            filter:
+                drop-shadow(0 0 12px rgba(102, 192, 244, 0.72))
+                drop-shadow(0 0 24px rgba(23, 26, 33, 0.45));
+        }
+
+        .eye-counter {
+            position: fixed;
+            right: 12px;
+            bottom: 12px;
+            z-index: 9999;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            padding: 4px;
+        }
+
+        .eye-counter img {
+            display: block;
+            width: 28px;
+            height: 28px;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+            transition: filter 0.2s ease;
+        }
+
+        .eye-counter:hover img {
+            filter:
+                drop-shadow(0 0 8px rgba(255, 255, 255, 1))
+                drop-shadow(0 0 14px rgba(255, 255, 255, 0.7));
+        }
+
+        .eye-counter span {
+            margin-top: 2px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #f2f2f2;
+            text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .eye-counter:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            margin-top: 1.5rem;
+            font-size: 0.88rem;
+            color: #a8a8a8;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                align-items: flex-start;
+                padding: 0.75rem;
+            }
+
+            .card {
+                margin-top: 0.4rem;
+                padding: 1.15rem;
+                border-radius: 16px;
+            }
+
+            .badge {
+                padding: 0.32rem 0.62rem;
+                font-size: 0.76rem;
+            }
+
+            .avatar-holder {
+                width: 112px;
+                height: 112px;
+            }
+
+            h1 {
+                font-size: 1.35rem;
+                line-height: 1.3;
+            }
+
+            .gif-holder .gif-caption {
+                font-size: 0.78rem;
+                line-height: 1.7;
+            }
+
+            .bottom-links {
+                grid-template-columns: 1fr;
+                gap: 0.58rem;
+            }
+
+            .bottom-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 46px;
+                font-size: 0.82rem;
+            }
+
+            .eye-counter {
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            body {
+                padding: 0.55rem;
+            }
+
+            .card {
+                padding: 1rem 0.88rem;
+            }
+
+            .gif-holder img {
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img class="bg-image" src="гивка и ава/фон.gif" alt="" aria-hidden="true">
+    <div class="video-overlay"></div>
+
+    <article class="card">
+        <div class="panel">
+            <div class="badge">
+                <img
+                    src="иконки/иконка_2.png"
+                    alt="Icon"
+                    style="width: 20px; height: 20px; vertical-align: middle; margin-right: 6px;"
+                >
+                Hatara Lamperouge
+            </div>
+
+            <div class="vertical-center">
+                <div class="avatar-holder">
+                    <img
+                        src="гивка и ава/аватарка.gif"
+                        alt="Avatar"
+                        style="width: 100%; height: 100%; object-fit: cover;"
+                    >
+                </div>
+
+                <h1>Сап, я Hatara Lamperouge</h1>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="gif-holder">
+                <p class="gif-caption">Fake tears ruin your life. Fake smiles ruin your life.</p>
+                <img src="гивка и ава/гивка.gif" alt="Gif">
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="bottom-links">
+                <a
+                    class="bottom-link discord"
+                    href="https://discord.com/hatara_fear"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="иконки/иконка_дискорд.png"
+                        alt="Discord icon"
+                        style="width: 18px; height: 18px; margin-right: 5px; vertical-align: middle;"
+                    >
+                    Discord
+                </a>
+
+                <a
+                    class="bottom-link telegram"
+                    href="https://t.me/CMERT_XYECOCAM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="иконки/иконка_телеграм.png"
+                        alt="Telegram icon"
+                        style="width: 18px; height: 18px; margin-right: 5px; vertical-align: middle;"
+                    >
+                    Telegram
+                </a>
+
+                <a
+                    class="bottom-link spotify"
+                    href="https://open.spotify.com/user/3127zpmp2mikesglywr7bgfa4bpu?si=MWg51N5ZRKaHpahggbE9ng"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="иконки/иконка_спотифай.png"
+                        alt="Spotify icon"
+                        style="width: 18px; height: 18px; margin-right: 5px; vertical-align: middle;"
+                    >
+                    Spotify
+                </a>
+
+                <a
+                    class="bottom-link steam"
+                    href="https://steamcommunity.com/profiles/76561199544296252/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="иконки/иконка_стим.png"
+                        alt="Steam icon"
+                        style="width: 18px; height: 18px; margin-right: 5px; vertical-align: middle;"
+                    >
+                    Steam
+                </a>
+            </div>
+        </div>
+
+        <p class="footer" style="display: none;">
+            Темная тема
+        </p>
+    </article>
+
+    <script>
+        const key = "hatara_visitor_count";
+        const visits = Number(localStorage.getItem(key) || 0) + 1;
+
+        localStorage.setItem(key, visits);
+
+        const visitorCount = document.getElementById("visitor-count");
+
+        if (visitorCount) {
+            visitorCount.textContent = `Посетителей: ${visits}`;
+        }
+
+        const eyeHolder = document.createElement("div");
+        eyeHolder.className = "eye-counter";
+        eyeHolder.title = `Посетителей: ${visits}`;
+
+        const eyeImg = document.createElement("img");
+        eyeImg.src = "иконки/free-icon-eye-6187683.png";
+        eyeImg.alt = "Eye icon";
+
+        const countText = document.createElement("span");
+        countText.textContent = visits;
+
+        eyeHolder.appendChild(eyeImg);
+        eyeHolder.appendChild(countText);
+
+        const eyeContainer = document.getElementById("eye-container");
+
+        if (eyeContainer) {
+            eyeContainer.appendChild(eyeHolder);
+        } else {
+            document.body.appendChild(eyeHolder);
+        }
+    </script>
+</body>
+</html>
